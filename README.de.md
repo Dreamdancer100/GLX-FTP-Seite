@@ -72,6 +72,103 @@ Versionsnummern liest das Plugin aus version.json oder Was-ist-neu.txt, auch fü
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 Was steckt drin
+
+Stand: GLX FTP-Seite **1.9.7** (08.12.2026).
+
+### 🗂️ Die Bereiche im WordPress-Admin
+
+| Reiter | Wofür |
+|---|---|
+| 📁 Dateien | Ordnerbaum links, Dateiliste rechts, Hochladen, Sperren, Freigaben |
+| ⚙️ Einstellungen | Adresse und Überschrift der Verzeichnisseite, Spalten, Sortierung, Aussehen, erlaubte Endungen, Upload-Schlüssel |
+| 🎨 Ordnerfarben | Farben je Ebene, je Ordnername und je Ordner |
+| 🔑 Lizenz | Token, Updates, „Was ist neu“ |
+| ❓ Hilfe | Anleitung mit allen Funktionen |
+
+Die Dateien liegen als echte Ordner unter `wp-content/uploads/glx-ftp/` – Adressen bleiben dauerhaft gültig, die Mediathek bleibt unberührt.
+
+### 📄 Dateien verwalten
+
+- **Spalten in der Liste:** Name · Version · Größe · Geändert · Downloads · Adresse
+- **Rechtsklick-Menü:** Herunterladen · Kopieren nach · Verschieben nach · Umbenennen · Pfad kopieren · Löschen
+- **Mehrere Dateien auf einmal:** Haken je Datei, Umschalt-Klick für Bereiche, Entf zum Löschen; mehrere Dateien kommen beim Herunterladen als eine ZIP
+- **Ordner mit Inhalt** verschieben, kopieren, zusammenführen und löschen
+- **Konfliktfenster wie bei Windows:** Überschreiben · Beide behalten (`name-kopie`) · Abbrechen
+- **In mehrere Ordner hochladen:** z. B. `main`, `update` und `versionen` anhaken – einmal hochladen, der Server verteilt den Rest
+- **Ordnerbaum:** auf- und zuklappen, Ordner per Ziehen verschieben, Trennbalken verschiebbar, aufgeklappte Ordner bleiben gemerkt
+
+### 🎨 Ordnerfarben
+
+- eigene Grundfarbe für jede Ebene (Hauptordner, Unterordner, darunter …)
+- gleichnamige Ordner überall gleich, z. B. jeder Ordner `update`
+- jeder Ordner einzeln mit eigener Farbe für sich und alles darunter
+- ein Klick verteilt **zwölf gut unterscheidbare Farben** auf die Hauptordner
+- auf Wunsch auch die Ordnernamen farbig – gilt im Ordnerbaum, in der Ordnerliste und im Medienfenster
+
+### 🌐 Das Verzeichnis auf deiner Seite
+
+| Weg | So geht's |
+|---|---|
+| Eigene Verzeichnisseite | eigene Adresse (Standard `/dateien`), im Stil eines FTP-Wurzelverzeichnisses |
+| Link im Editor | Text markieren → GLX-FTP-Seite → Ordner wählen → neuer Tab, gleiche Seite oder Überblendung |
+| Kurzbefehl | `[glx_ftp ordner="Firefox-Addons" hoehe="520"]` |
+| Medienfenster | eigener Reiter mit Ordnerbaum; ein Klick übernimmt eine Datei in die Mediathek, das Original bleibt |
+
+**Einstellbar:** sichtbare Spalten (Version, Größe, Änderungsdatum, Download-Zähler, SHA-256-Prüfsumme) · Sortierung · Suchfeld · nur für angemeldete Benutzer · hell oder dunkel getrennt für Verzeichnisseite, Editor-Fenster und Verwaltung.
+
+<details>
+<summary>Standardmäßig erlaubte Dateiendungen (22)</summary>
+
+`zip` `exe` `xpi` `msi` `pdf` `txt` `md` `png` `jpg` `jpeg` `gif` `svg` `webp` `json` `xml` `csv` `tar` `gz` `7z` `deb` `dmg` `iso`
+
+Die Liste änderst du unter Einstellungen.
+
+</details>
+
+### 🔒 Gesperrte Ordner und Freigaben
+
+- **Ordner sperren** – mit allem darin, auch Unterordnern; rotes Schloss = selbst gesperrt, graues gestricheltes Schloss = über einen übergeordneten Ordner gesperrt
+- **Wer darf hinein:** Nur Verwalter · Alle angemeldeten Benutzer · Nur ausgewählte Rollen und Benutzer
+- **Programme mit Zugriffsschlüssel** kommen an gesperrte Dateien
+- **Verkaufte Dateien:** persönliche, unterschriebene Links mit Ablaufdatum über GLX-Lizenz – erst nach Zahlungseingang, die Datei hat keine öffentliche Adresse
+- **Ordner mit Passwort freigeben:** Hochladen und/oder Ansehen und Herunterladen, Gültigkeit, maximale Dateigröße, „Nach erstem Upload schließen“ (15 Minuten nach der ersten Datei), jederzeit widerrufbar; nach 8 falschen Passwörtern 15 Minuten Pause
+- **Eigene Meldeseite im GLX-Design** bei gesperrten, abgelaufenen oder fehlenden Downloads
+- **Sperrprüfung** in den Einstellungen: prüft, ob die Sperre auf deinem Server wirklich hält
+
+### 🔄 Versionen und Updates für deine Programme
+
+- **Version je Datei** von Hand oder automatisch aus der ersten Zeile `Version: 1.2.3` der `Was-ist-neu.txt`
+- **Programmdateien mit Version:** `exe` `msi` `zip` `7z` `dmg` `pkg` `apk`
+- **SHA-256-Prüfsumme** wird beim Speichern der Version gebildet
+- **Abgleich mit GLX-Lizenz** in beide Richtungen; eine kleinere Nummer als die vorhandene wird nie übernommen
+- **„Was ist neu“** aus der Textdatei erscheint im Update-Hinweis deines Programms – nur, wenn die Version passt
+- **Download-Zähler** für jede Datei
+
+### 🛡️ Sicherheit der Upload-Schnittstelle
+
+- eigener Upload-Schlüssel, getrennt vom Lese-Schlüssel für gesperrte Ordner
+- jeder Pfad bleibt im Ordner `glx-ftp`, die Cloud-Ablage ist tabu
+- ausführbare Server-Dateien (`.php`, `.phtml`, `.htaccess`, `.user.ini` …) werden abgelehnt
+- falscher Schlüssel: eine Sekunde Pause, damit Raten nichts bringt
+- Sperrdateien bleiben beim Ersetzen liegen – ein gesperrter Ordner bleibt gesperrt
+
+### 🔑 Lizenz und Updates des Plugins
+
+7 Tage zum Ausprobieren, danach Freischaltung mit dem Token aus der Kaufbestätigung. Neue Fassungen erscheinen wie bei jedem WordPress-Plugin unter „Plugins“; installiert wird nur mit gültiger Lizenz und passender Prüfsumme.
+
+### 🔗 Zusammenspiel mit GLX Installer Builder und GLX Auto-Upload
+
+1. **[GLX Installer Builder](https://github.com/Dreamdancer100/GLX-Installer-Builder)** baut das Setup in den Ordner `<Programm> <Datum> Ausgabe <Version>`.
+2. **[GLX Auto-Upload](https://github.com/Dreamdancer100/GLX-Auto-Upload)** lädt es mit `version.json`, Was-ist-neu/Whats-new und PAD-Datei über die Schnittstelle `glx-ftp/v1/au/…` hoch – nur mit dem Upload-Schlüssel, ganz ohne FTP-Konto. Zwischenstände (`.glxup-…`) werden dabei nicht gebucht.
+3. **GLX FTP-Seite** trägt Prüfsumme und Version ein und gleicht sie mit GLX-Lizenz ab – das Setup aus dem Installer Builder bietet deinen Kunden dann das Update an.
+
+Auch die Erweiterungen des GLX Installer Builders liegen im Download-Bereich der GLX FTP-Seite.
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Systemanforderungen
 
 - WordPress

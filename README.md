@@ -72,6 +72,103 @@ Version numbers are read from version.json or Was-ist-neu.txt, also for DMG, PKG
 
 ---
 
+<!-- glx-inhalt:start -->
+## 🔍 What's inside
+
+Based on GLX FTP-Seite **1.9.7** (08 Dec 2026).
+
+### 🗂️ The areas in the WordPress admin
+
+| Tab | Purpose |
+|---|---|
+| 📁 Files | folder tree on the left, file list on the right, upload, lock, shares |
+| ⚙️ Settings | address and heading of the directory page, columns, sorting, look, allowed extensions, upload key |
+| 🎨 Folder colours | colours per level, per folder name and per folder |
+| 🔑 Licence | token, updates, "what's new" |
+| ❓ Help | guide to all functions |
+
+The files are stored as real folders under `wp-content/uploads/glx-ftp/` – addresses stay valid permanently, the media library stays untouched.
+
+### 📄 Managing files
+
+- **Columns in the list:** name · version · size · modified · downloads · address
+- **Right-click menu:** download · copy to · move to · rename · copy path · delete
+- **Several files at once:** tick per file, Shift-click for ranges, Del to delete; several files are downloaded as one ZIP
+- **Folders with contents** can be moved, copied, merged and deleted
+- **Conflict dialog like in Windows:** overwrite · keep both (`name-kopie`) · cancel
+- **Upload into several folders:** tick e.g. `main`, `update` and `versionen` – upload once, the server distributes the rest
+- **Folder tree:** expand and collapse, move folders by dragging, resizable divider, expanded folders are remembered
+
+### 🎨 Folder colours
+
+- own base colour for every level (main folders, subfolders, below …)
+- folders with the same name look the same everywhere, e.g. every `update` folder
+- every folder individually with its own colour for itself and everything below
+- one click hands out **twelve easily distinguishable colours** to the main folders
+- optionally coloured folder names too – applies in the folder tree, the folder list and the media window
+
+### 🌐 The directory on your site
+
+| Way | How it works |
+|---|---|
+| Own directory page | own address (default `/dateien`), styled like the root directory of an FTP server |
+| Link in the editor | select text → GLX-FTP-Seite → choose folder → new tab, same page or overlay |
+| Shortcode | `[glx_ftp ordner="Firefox-Addons" hoehe="520"]` |
+| Media window | own tab with folder tree; one click copies a file into the media library, the original stays |
+
+**Adjustable:** visible columns (version, size, modification date, download counter, SHA-256 checksum) · sorting · search field · logged-in users only · light or dark separately for directory page, editor window and admin.
+
+<details>
+<summary>Extensions allowed by default (22)</summary>
+
+`zip` `exe` `xpi` `msi` `pdf` `txt` `md` `png` `jpg` `jpeg` `gif` `svg` `webp` `json` `xml` `csv` `tar` `gz` `7z` `deb` `dmg` `iso`
+
+You change the list under Settings.
+
+</details>
+
+### 🔒 Locked folders and shares
+
+- **Lock folders** – with everything inside, including subfolders; red lock = locked itself, grey dashed lock = locked through a parent folder
+- **Who may enter:** administrators only · all logged-in users · selected roles and users only
+- **Programs with an access key** can reach locked files
+- **Sold files:** personal, signed links with an expiry date via GLX-Lizenz – only after payment, the file has no public address
+- **Share a folder with a password:** upload and/or view and download, validity, maximum file size, "close after first upload" (15 minutes after the first file), revocable at any time; after 8 wrong passwords a 15-minute pause
+- **Own notice page in GLX design** for locked, expired or missing downloads
+- **Lock check** in the settings: tests whether the lock really holds on your server
+
+### 🔄 Versions and updates for your programs
+
+- **Version per file** by hand or automatically from the first line `Version: 1.2.3` of `Was-ist-neu.txt`
+- **Program files with a version:** `exe` `msi` `zip` `7z` `dmg` `pkg` `apk`
+- **SHA-256 checksum** is calculated when the version is saved
+- **Sync with GLX-Lizenz** in both directions; a lower number than the existing one is never taken over
+- **"What's new"** from the text file appears in your program's update notice – only if the version matches
+- **Download counter** for every file
+
+### 🛡️ Security of the upload interface
+
+- own upload key, separate from the read key for locked folders
+- every path stays inside the `glx-ftp` folder, the cloud storage is off limits
+- executable server files (`.php`, `.phtml`, `.htaccess`, `.user.ini` …) are rejected
+- wrong key: one second pause, so guessing gets nowhere
+- lock files stay in place when contents are replaced – a locked folder stays locked
+
+### 🔑 Plugin licence and updates
+
+7-day trial, then activation with the token from your purchase confirmation. New versions appear under "Plugins" like with any WordPress plugin; they are installed only with a valid licence and a matching checksum.
+
+### 🔗 Working together with GLX Installer Builder and GLX Auto-Upload
+
+1. **[GLX Installer Builder](https://github.com/Dreamdancer100/GLX-Installer-Builder)** builds the setup into the folder `<Program> <Date> Ausgabe <Version>`.
+2. **[GLX Auto-Upload](https://github.com/Dreamdancer100/GLX-Auto-Upload)** uploads it together with `version.json`, Was-ist-neu/Whats-new and the PAD file through the `glx-ftp/v1/au/…` interface – with the upload key only, no FTP account needed. Intermediate files (`.glxup-…`) are not recorded.
+3. **GLX FTP-Seite** records checksum and version and syncs them with GLX-Lizenz – the setup from the Installer Builder then offers the update to your customers.
+
+The GLX Installer Builder's add-ons are also stored in the GLX FTP-Seite download area.
+<!-- glx-inhalt:end -->
+
+---
+
 ## 🧩 Requirements
 
 - WordPress
